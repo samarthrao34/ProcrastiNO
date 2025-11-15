@@ -1,0 +1,202 @@
+{
+  "mathematics": {
+    "subject": "Mathematics",
+    "resources": [
+      {
+        "name": "Khan Academy - Math",
+        "url": "https://www.khanacademy.org/math",
+        "type": "Video Tutorials"
+      },
+      {
+        "name": "MIT OpenCourseWare - Mathematics",
+        "url": "https://ocw.mit.edu/courses/mathematics/",
+        "type": "Course Materials"
+      },
+      {
+        "name": "Wolfram Alpha",
+        "url": "https://www.wolframalpha.com/",
+        "type": "Problem Solver"
+      },
+      {
+        "name": "Paul's Online Math Notes",
+        "url": "https://tutorial.math.lamar.edu/",
+        "type": "Notes & Practice"
+      }
+    ]
+  },
+  "physics": {
+    "subject": "Physics",
+    "resources": [
+      {
+        "name": "Khan Academy - Physics",
+        "url": "https://www.khanacademy.org/science/physics",
+        "type": "Video Tutorials"
+      },
+      {
+        "name": "Physics Classroom",
+        "url": "https://www.physicsclassroom.com/",
+        "type": "Interactive Lessons"
+      },
+      {
+        "name": "MIT OpenCourseWare - Physics",
+        "url": "https://ocw.mit.edu/courses/physics/",
+        "type": "Course Materials"
+      },
+      {
+        "name": "HyperPhysics",
+        "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/index.html",
+        "type": "Concept Maps"
+      }
+    ]
+  },
+  "chemistry": {
+    "subject": "Chemistry",
+    "resources": [
+      {
+        "name": "Khan Academy - Chemistry",
+        "url": "https://www.khanacademy.org/science/chemistry",
+        "type": "Video Tutorials"
+      },
+      {
+        "name": "ChemGuide",
+        "url": "https://www.chemguide.co.uk/",
+        "type": "Study Guide"
+      },
+      {
+        "name": "MIT OpenCourseWare - Chemistry",
+        "url": "https://ocw.mit.edu/courses/chemistry/",
+        "type": "Course Materials"
+      },
+      {
+        "name": "Periodic Table - PubChem",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/periodic-table/",
+        "type": "Reference"
+      }
+    ]
+  },
+  "biology": {
+    "subject": "Biology",
+    "resources": [
+      {
+        "name": "Khan Academy - Biology",
+        "url": "https://www.khanacademy.org/science/biology",
+        "type": "Video Tutorials"
+      },
+      {
+        "name": "Biology Online",
+        "url": "https://www.biologyonline.com/",
+        "type": "Dictionary & Tutorials"
+      },
+      {
+        "name": "MIT OpenCourseWare - Biology",
+        "url": "https://ocw.mit.edu/courses/biology/",
+        "type": "Course Materials"
+      },
+      {
+        "name": "Crash Course Biology",
+        "url": "https://www.youtube.com/playlist?list=PL3EED4C1D684D3ADF",
+        "type": "Video Series"
+      }
+    ]
+  },
+  "computer science": {
+    "subject": "Computer Science",
+    "resources": [
+      {
+        "name": "freeCodeCamp",
+        "url": "https://www.freecodecamp.org/",
+        "type": "Interactive Coding"
+      },
+      {
+        "name": "CS50 - Harvard",
+        "url": "https://cs50.harvard.edu/",
+        "type": "Course"
+      },
+      {
+        "name": "GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/",
+        "type": "Tutorials & Practice"
+      },
+      {
+        "name": "LeetCode",
+        "url": "https://leetcode.com/",
+        "type": "Problem Solving"
+      }
+    ]
+  },
+  "english": {
+    "subject": "English",
+    "resources": [
+      {
+        "name": "Grammarly Blog",
+        "url": "https://www.grammarly.com/blog/",
+        "type": "Grammar & Writing"
+      },
+      {
+        "name": "Purdue OWL",
+        "url": "https://owl.purdue.edu/",
+        "type": "Writing Resources"
+      },
+      {
+        "name": "SparkNotes",
+        "url": "https://www.sparknotes.com/",
+        "type": "Literature Guides"
+      },
+      {
+        "name": "Poetry Foundation",
+        "url": "https://www.poetryfoundation.org/",
+        "type": "Poetry Resources"
+      }
+    ]
+  },
+  "history": {
+    "subject": "History",
+    "resources": [
+      {
+        "name": "Khan Academy - History",
+        "url": "https://www.khanacademy.org/humanities/world-history",
+        "type": "Video Tutorials"
+      },
+      {
+        "name": "History.com",
+        "url": "https://www.history.com/",
+        "type": "Articles & Videos"
+      },
+      {
+        "name": "Crash Course History",
+        "url": "https://www.youtube.com/user/crashcourse",
+        "type": "Video Series"
+      },
+      {
+        "name": "BBC History",
+        "url": "https://www.bbc.co.uk/history",
+        "type": "Articles & Timelines"
+      }
+    ]
+  },
+  "economics": {
+    "subject": "Economics",
+    "resources": [
+      {
+        "name": "Khan Academy - Economics",
+        "url": "https://www.khanacademy.org/economics-finance-domain",
+        "type": "Video Tutorials"
+      },
+      {
+        "name": "Investopedia",
+        "url": "https://www.investopedia.com/",
+        "type": "Concepts & Definitions"
+      },
+      {
+        "name": "MIT OpenCourseWare - Economics",
+        "url": "https://ocw.mit.edu/courses/economics/",
+        "type": "Course Materials"
+      },
+      {
+        "name": "EconTalk Podcast",
+        "url": "https://www.econtalk.org/",
+        "type": "Podcasts"
+      }
+    ]
+  }
+}

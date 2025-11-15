@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProcrastiNO - Procrastination ko sidha NO!</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-enhanced.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="light-mode">
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <h1>🎯 ProcrastiNO</h1>
+                <p class="tagline">Procrastination ko sidha NO! 💪</p>
+            </div>
+            <div class="header-controls">
+                <button class="btn btn-secondary btn-sm" id="darkModeToggle">🌙 Dark Mode</button>
+                <button class="btn btn-secondary btn-sm" id="achievementsBtn">🏆 Achievements</button>
+                <button class="btn btn-secondary btn-sm" id="analyticsBtn">📊 Analytics</button>
+            </div>
+            <div class="user-stats" id="userStats">
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">Points</span>
+                    <span class="stat-value" id="totalPoints">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🔥</span>
+                    <span class="stat-label">Streak</span>
+                    <span class="stat-value" id="currentStreak">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">✅</span>
+                    <span class="stat-label">Tasks Done</span>
+                    <span class="stat-value" id="completedTasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⏰</span>
+                    <span class="stat-label">Pomodoros</span>
+                    <span class="stat-value" id="totalPomodoros">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Focus Timer Section -->
+            <section class="timer-section card">
+                <h2>⏰ Focus Timer (Pomodoro)</h2>
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <svg width="280" height="280">
+                            <defs>
+                                <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="140" cy="140" r="130" class="timer-bg"></circle>
+                            <circle cx="140" cy="140" r="130" class="timer-progress" id="timerProgress"></circle>
+                        </svg>
+                        <div class="timer-text" id="timerDisplay">25:00</div>
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="startTimer">▶ Start</button>
+                    <button class="btn btn-secondary" id="pauseTimer" disabled>⏸ Pause</button>
+                    <button class="btn btn-danger" id="resetTimer">⟲ Reset</button>
+                </div>
+                <div class="timer-settings">
+                    <label for="timerDuration">Duration (minutes):</label>
+                    <select id="timerDuration">
+                        <option value="25">25 (Pomodoro)</option>
+                        <option value="15">15 (Short)</option>
+                        <option value="45">45 (Long)</option>
+                        <option value="5">5 (Break)</option>
+                    </select>
+                </div>
+                <div class="timer-options">
+                    <label>
+                        <input type="checkbox" id="autoBreak"> Auto break after session
+                    </label>
+                    <label>
+                        <input type="checkbox" id="enableNotifications"> Browser notifications
+                    </label>
+                    <label>
+                        <input type="checkbox" id="soundEnabled" checked> Sound alerts
+                    </label>
+                </div>
+            </section>
+
+            <!-- Task Management Section -->
+            <section class="task-section card">
+                <h2>📝 Task Manager</h2>
+                
+                <!-- Add Task Form -->
+                <div class="add-task-form">
+                    <input type="text" id="taskTitle" placeholder="Enter task title..." class="input-field">
+                    <div class="task-meta-inputs">
+                        <select id="taskSubject" class="input-field">
+                            <option value="">Select Subject</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="biology">Biology</option>
+                            <option value="computer science">Computer Science</option>
+                            <option value="english">English</option>
+                            <option value="history">History</option>
+                            <option value="economics">Economics</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="taskPriority" class="input-field">
+                            <option value="low">🟢 Low Priority</option>
+                            <option value="medium" selected>🟡 Medium Priority</option>
+                            <option value="high">🔴 High Priority</option>
+                        </select>
+                        <select id="taskDifficulty" class="input-field">
+                            <option value="easy">Easy (5 pts)</option>
+                            <option value="medium" selected>Medium (10 pts)</option>
+                            <option value="hard">Hard (20 pts)</option>
+                        </select>
+                        <input type="date" id="taskDueDate" class="input-field" placeholder="Due Date">
+                    </div>
+                    <textarea id="taskDescription" placeholder="Task description (optional)..." class="input-field" rows="2"></textarea>
+                    <input type="text" id="taskTags" placeholder="Tags (comma-separated)..." class="input-field">
+                    <button class="btn btn-success" id="addTaskBtn">➕ Add Task</button>
+                </div>
+
+                <!-- Task Toolbar -->
+                <div class="task-toolbar">
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <div class="task-actions">
+                        <input type="text" id="searchTasks" placeholder="🔍 Search tasks..." class="input-field search-input">
+                        <select id="sortTasks" class="input-field">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="priority">Priority</option>
+                            <option value="due_date">Due Date</option>
+                            <option value="subject">Subject</option>
+                        </select>
+                        <button class="btn btn-secondary btn-sm" id="bulkSelectBtn">Select Multiple</button>
+                        <button class="btn btn-success btn-sm" id="bulkCompleteBtn" style="display:none;">✓ Complete Selected</button>
+                        <button class="btn btn-danger btn-sm" id="bulkDeleteBtn" style="display:none;">🗑️ Delete Selected</button>
+                        <button class="btn btn-primary btn-sm" id="exportBtn">📥 Export</button>
+                    </div>
+                </div>
+
+                <!-- Task List -->
+                <div class="task-list" id="taskList">
+                    <!-- Tasks will be dynamically loaded here -->
+                </div>
+            </section>
+
+            <!-- Study Resources Section -->
+            <section class="resources-section card">
+                <h2>📚 Study Resources</h2>
+                <p class="resources-info">Get helpful study materials based on your subject!</p>
+                <div class="resource-search">
+                    <select id="resourceSubject" class="input-field">
+                        <option value="">Select a subject...</option>
+                        <option value="mathematics">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="biology">Biology</option>
+                        <option value="computer science">Computer Science</option>
+                        <option value="english">English</option>
+                        <option value="history">History</option>
+                        <option value="economics">Economics</option>
+                    </select>
+                    <button class="btn btn-primary" id="getResourcesBtn">Get Resources</button>
+                </div>
+                <div class="resources-display" id="resourcesDisplay">
+                    <!-- Resources will be displayed here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Made with ❤️ for students who want to say NO to procrastination!</p>
+            <p class="footer-stats">Keep going! Your longest streak: <span id="longestStreak">0</span> days 🏆</p>
+        </footer>
+    </div>
+
+    <!-- Achievements Modal -->
+    <div id="achievementsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🏆 Achievements</h2>
+                <span class="close" data-modal="achievementsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="achievementsList" class="achievements-grid">
+                    <!-- Achievements will be loaded here -->
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-danger" id="resetAchievementsBtn" style="font-size: 14px;">🗑️ Reset All Achievements</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>📊 Analytics Dashboard</h2>
+                <span class="close" data-modal="analyticsModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Tasks Completed (Last 7 Days)</h3>
+                        <canvas id="tasksChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Tasks by Subject</h3>
+                        <canvas id="subjectChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Tasks by Priority</h3>
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Focus Time (Last 7 Days)</h3>
+                        <canvas id="focusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Task</h2>
+                <span class="close" data-modal="editTaskModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editTaskId">
+                <input type="text" id="editTaskTitle" placeholder="Task title..." class="input-field">
+                <select id="editTaskSubject" class="input-field">
+                    <option value="">Select Subject</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="biology">Biology</option>
+                    <option value="computer science">Computer Science</option>
+                    <option value="english">English</option>
+                    <option value="history">History</option>
+                    <option value="economics">Economics</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="editTaskPriority" class="input-field">
+                    <option value="low">🟢 Low Priority</option>
+                    <option value="medium">🟡 Medium Priority</option>
+                    <option value="high">🔴 High Priority</option>
+                </select>
+                <select id="editTaskDifficulty" class="input-field">
+                    <option value="easy">Easy (5 pts)</option>
+                    <option value="medium">Medium (10 pts)</option>
+                    <option value="hard">Hard (20 pts)</option>
+                </select>
+                <input type="date" id="editTaskDueDate" class="input-field">
+                <textarea id="editTaskDescription" placeholder="Description..." class="input-field" rows="3"></textarea>
+                <input type="text" id="editTaskTags" placeholder="Tags (comma-separated)..." class="input-field">
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="saveEditBtn">💾 Save Changes</button>
+                    <button class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for timer completion -->
+    <audio id="timerSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUKXh8LhjHAU2j9nywn0zBSl+zPLaizsIHGS57OihUBELTKXh8LNnGwU7hdj1xoA0Byh4y/LajDkIG2O27OuhUREJSKPf8bZpHgU8itj1xoA0ByV2yPLajzsJH2S48OqhUhAKSqXh8bFsHgU9i9j1xoA0ByhzyPLbjzwJGmO06O2hUBIOTajf8bBvHwU+jNn1xoA0ByJwyPLcjz0JHmS37+uhVREMSqXh8bFsHgU8itf1xoA0ByVzyPLajzsJH2S47+uhUBIOSqXg8bFsHgU8itf1xoA0ByVzyPLajzsJH2S47+uhUBIOSqXg8bFsHgU8itf1xoA0ByVzyPLajzsJH2S47+uhUBINSqXg8bFsHgU8itf1xn80ByVzyPLajzsJH2S47+uhUBINSqXg8bFsHgU8itf1xn80ByVzyPLajzsJH2S47+uhUBINSqXg8bFsHgU8itf1xn80ByVzyPLajzsJH2S47+uhUBIOSqXg8bFsHgU8itf1xoA0ByVzyPLajzsJH2S47+uhUBINSqXg8bFsHgU8itf1xn80ByVzyPLajzsJH2S47+uhUBINSqXg8bFsHgU8itf1xn80ByVzyPLajzsJH2S47+uhUBINSqXg8bFsHgU8itf1xn80ByVzyPLajzsJH2S47+uhUBINSqXg8bFsHgU8itf1xn80ByVzyPLajzsJH2S47+uhUBINSqXg8Q==" type="audio/wav">
+    </audio>
+
+    <script src="{{ url_for('static', filename='script-enhanced.js') }}"></script>
+</body>
+</html>
